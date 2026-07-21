@@ -152,7 +152,7 @@ var flateWriterPool sync.Pool
 func getFlateWriter(w io.Writer) *flate.Writer {
 	fw, ok := flateWriterPool.Get().(*flate.Writer)
 	if !ok {
-		fw, _ = flate.NewWriter(w, flate.BestSpeed)
+		fw, _ = flate.NewWriter(w, flate.BestCompression)
 		return fw
 	}
 	fw.Reset(w)
